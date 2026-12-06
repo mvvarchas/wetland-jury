@@ -1,0 +1,129 @@
+{
+ "origin_rhino": [
+  10.0,
+  220.0,
+  888.0
+ ],
+ "up": "Y (glTF) = Rhino Z - 888",
+ "groups": {
+  "terrain_existing": {
+   "file": "models/terrain_existing.glb",
+   "faces": 119999,
+   "kb": 2119,
+   "layers": [
+    "4 Proposal terrain (existing)"
+   ]
+  },
+  "terrain_proposed": {
+   "file": "models/terrain_proposed.glb",
+   "faces": 120000,
+   "kb": 2120,
+   "layers": [
+    "01 Terrain - proposed graded"
+   ]
+  },
+  "water_body": {
+   "file": "models/water_body.glb",
+   "faces": 1816,
+   "kb": 38,
+   "layers": [
+    "02 Water body"
+   ]
+  },
+  "drain": {
+   "file": "models/drain.glb",
+   "faces": 10178,
+   "kb": 186,
+   "layers": [
+    "03 Drain section",
+    "04 Drain south road"
+   ]
+  },
+  "reeds": {
+   "file": "models/reeds.glb",
+   "faces": 20455,
+   "kb": 383,
+   "layers": [
+    "05 Reed beds",
+    "06 Watering holes"
+   ]
+  },
+  "flyover": {
+   "file": "models/flyover.glb",
+   "faces": 35703,
+   "kb": 631,
+   "layers": [
+    "11 Flyover - deck and ramps",
+    "12 Flyover - piers",
+    "13 Flyover - ramp road",
+    "14 Flyover - twist envelope"
+   ]
+  },
+  "rail_bridge": {
+   "file": "models/rail_bridge.glb",
+   "faces": 59924,
+   "kb": 1061,
+   "layers": [
+    "07 Rail bridge - deck",
+    "08 Rail bridge - piers",
+    "09 Rail envelope - twin track",
+    "10 Rail envelope - east curved"
+   ]
+  },
+  "underpass": {
+   "file": "models/underpass.glb",
+   "faces": 50062,
+   "kb": 890,
+   "layers": [
+    "15 Underpass - decks",
+    "16 Underpass - helical envelopes"
+   ]
+  },
+  "marsh_path": {
+   "file": "models/marsh_path.glb",
+   "faces": 119996,
+   "kb": 2171,
+   "layers": [
+    "17 Marsh path - deck",
+    "18 Marsh path - east railing",
+    "19 Path supports",
+    "20 Path railings"
+   ]
+  },
+  "walkway": {
+   "file": "models/walkway.glb",
+   "faces": 47382,
+   "kb": 842,
+   "layers": [
+    "21 Yelahanka walkway - deck",
+    "22 Yelahanka walkway - rails",
+    "23 Yelahanka walkway - piers",
+    "24 Yelahanka walkway - canopy struts",
+    "25 Yelahanka walkway - canopy glass"
+   ]
+  },
+  "stp": {
+   "file": "models/stp.glb",
+   "faces": 60,
+   "kb": 2,
+   "layers": [
+    "26 STP buildings A-E"
+   ]
+  },
+  "bus_stand": {
+   "file": "models/bus_stand.glb",
+   "faces": 30608,
+   "kb": 568,
+   "layers": [
+    "27 Bus stand - main",
+    "28 Bus stand - steel",
+    "29 Bus stand - timber",
+    "30 Watch tower - skin"
+   ]
+  }
+ },
+ "ar": {
+  "file": "models/wetland_ar.glb",
+  "kb": 4016
+ }
+}
