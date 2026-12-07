@@ -4,123 +4,106 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Two Lakes, One Wetland</title>
-<meta name="description" content="Yelahanka–Puttenahalli wetland corridor: an interactive digital twin. M.Arch Semester 3 final jury.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Yelahanka–Puttenahalli wetland corridor: the final jury set as a website, with the flood twin. M.Arch Semester 3, REVA University.">
 <style>
-/* VOICE  calm, exact, a landscape architect's field notebook at dusk over the marsh.
-   IDEA   a field survey of one wetland: the page is the walk from Puttenahalli to Yelahanka; the twin is the ground you walk on.
-   PICTURE the live 3D digital twin fills the screen behind every chapter; the water rises against the graded terrain.
-   COLOUR one dusk palette for both themes: marsh night #0d1714, lake blue #7cc4d6, reed ochre #d8b25c, mist ink #e7eee9.
-   TYPE   Newsreader for titles (survey-plate serif), Instrument Sans for text and labels. LAYOUT: story cards left over a full-bleed twin, dock right; phones stack the card at the bottom. */
-:root{color-scheme:dark;--bg:#0d1714;--bg2:#13221d;--card:rgba(13,23,20,.78);--line:rgba(231,238,233,.14);--ink:#e7eee9;--mute:#a3b6ac;--lake:#7cc4d6;--reed:#d8b25c;--r:14px}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+/* Matches the printed jury set: cream paper, Georgia spaced-caps titles, one red accent, REVA header. */
+:root{color-scheme:light;--bg:#efe8d8;--bg2:#e6dcc6;--card:rgba(239,232,216,.93);--line:#cdbfa3;--ink:#2a2620;--mute:#6b6356;--red:#a8322a;--r:4px;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,"Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.05;text-wrap:balance;margin:0 0 .5em}
-h1{font-size:clamp(44px,7vw,92px);letter-spacing:-.01em}
-h2{font-size:clamp(32px,3.6vw,48px)}
-h3{font-size:22px;font-weight:600}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--serif);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;text-wrap:balance;margin:0 0 .45em;text-transform:uppercase;letter-spacing:.14em}
+h1{font-size:clamp(34px,5.4vw,70px)}
+h2{font-size:clamp(24px,2.6vw,34px)}
+h3{font-size:17px;letter-spacing:.1em}
+.sub{font-style:italic;color:var(--mute);margin-top:-.2em}
 p{margin:0 0 1em;max-width:62ch}
-a{color:var(--lake)}
+a{color:var(--red)}
 button,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--lake);outline-offset:3px}
-
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 #twin{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s}
 body.ready #twin{opacity:1}
 body.explore #twin{pointer-events:auto;z-index:40;cursor:grab}
 #labels{position:fixed;inset:0;pointer-events:none;z-index:1}
 body.explore #labels{z-index:41}
-.pin{position:absolute;transform:translate(-50%,-100%);font-size:13px;font-weight:600;white-space:nowrap;padding:5px 10px;border-radius:99px;background:var(--reed);color:#1b1608;opacity:0;transition:opacity .5s}
-.pin::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:26px;background:var(--reed)}
+.pin{position:absolute;transform:translate(-50%,-100%);font:600 13px/1 var(--sans);white-space:nowrap;padding:7px 11px;border-radius:99px;background:var(--red);color:#fff;opacity:0;transition:opacity .5s}
+.pin::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:26px;background:var(--red)}
 .pin.on{opacity:1}
-
-/* hero */
-.hero{position:relative;min-height:100svh;display:grid;align-items:end;padding:0 max(5vw,18px) clamp(40px,8vh,90px);z-index:2;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,23,20,.15) 0%,rgba(13,23,20,.35) 45%,var(--bg) 100%)}
-.hero p{font-size:clamp(17px,1.6vw,20px);color:#d6e2db}
-.kicker{font-size:14px;color:var(--reed);font-weight:600;margin-bottom:14px}
-.cue{display:inline-flex;gap:10px;align-items:center;margin-top:10px;color:var(--mute);font-size:14px}
-.cue i{width:1px;height:38px;background:linear-gradient(var(--lake),transparent);animation:cue 2s infinite}
-@keyframes cue{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1)}100%{transform:scaleY(.2);transform-origin:bottom}}
-
-/* story */
+/* REVA header, as on every sheet */
+.reva{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:14px max(5vw,18px) 10px;background:var(--bg);border-bottom:1px solid var(--ink);font:12.5px/1.4 var(--sans);color:var(--mute)}
+.reva b{display:block;font:400 22px/1 var(--serif);letter-spacing:.06em;color:#d9822b}
+.reva b small{display:block;font-size:13px;color:var(--ink);letter-spacing:.2em;margin-top:2px}
+.reva .r{text-align:right}
+.hero{position:relative;min-height:calc(100svh - 70px);display:grid;align-items:end;padding:0 max(5vw,18px) clamp(36px,7vh,80px);z-index:2;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(239,232,216,0) 30%,rgba(239,232,216,.8) 68%,var(--bg) 100%)}
+.kicker{font:600 13px/1.4 var(--sans);color:var(--red);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.cue{font:14px var(--sans);color:var(--mute);margin-top:8px}
 .step{position:relative;z-index:2;min-height:110svh;padding:18vh max(5vw,18px);display:flex;align-items:center;pointer-events:none}
 .step.tall{min-height:180svh;align-items:flex-start}
-.card{pointer-events:auto;width:min(460px,100%);background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--r);padding:28px 28px 22px}
-.tall .card{position:sticky;top:14vh}
-.num{font-family:Newsreader,serif;font-size:15px;color:var(--reed);margin-bottom:8px;display:block}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:18px 0 6px}
-.facts b{display:block;font-family:Newsreader,serif;font-size:30px;font-weight:500;line-height:1.1;color:var(--lake);white-space:nowrap}
-.facts span{font-size:13.5px;color:var(--mute);line-height:1.35;display:block}
-.note{font-size:13.5px;color:var(--mute)}
-figure{margin:16px 0 4px}
-figure img,figure video{width:100%;display:block;border-radius:10px;background:var(--bg2)}
-figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.card{pointer-events:auto;width:min(470px,100%);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 26px 20px;box-shadow:0 10px 30px rgba(60,45,20,.12)}
+.tall .card{position:sticky;top:12vh}
+.num{font:600 12.5px/1 var(--sans);color:var(--red);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;display:block}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:16px 0 6px}
+.facts b{display:block;font:400 27px/1.15 var(--serif);color:var(--ink)}
+.facts b em{font-style:normal;color:var(--red)}
+.facts span{font:13.5px/1.35 var(--sans);color:var(--mute);display:block}
+.note{font:13.5px/1.5 var(--sans);color:var(--mute)}
+figure{margin:14px 0 4px}
+figure img,figure video{width:100%;display:block;background:var(--bg2);border:1px solid var(--line)}
+figcaption{font:13px/1.45 var(--sans);color:var(--mute);margin-top:6px}
+.tap{color:var(--red)}
 .levels{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
-.chip{border:1px solid var(--line);background:transparent;border-radius:99px;padding:8px 13px;font-size:14px;cursor:pointer;min-height:40px;white-space:nowrap}
-.chip:hover,.chip[aria-pressed=true]{background:var(--lake);color:#08201f;border-color:var(--lake)}
-.cta{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:99px;border:0;background:var(--reed);color:#1b1608;font-weight:600;cursor:pointer}
-.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.chip{border:1px solid var(--line);background:transparent;border-radius:99px;padding:8px 13px;font:14px var(--sans);cursor:pointer;min-height:40px}
+.chip:hover,.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:99px;border:0;background:var(--red);color:#fff;font:600 15px var(--sans);cursor:pointer}
+.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-
-/* full-width bands */
-.band{position:relative;z-index:2;background:var(--bg);padding:clamp(48px,7vw,96px) max(5vw,18px)}
-.band h2{max-width:20ch}
-.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:thin}
-.strip figure{flex:0 0 min(78vw,560px);scroll-snap-align:start;margin:0}
-.strip.sheets figure{flex-basis:min(82vw,640px)}
+.band{position:relative;z-index:2;background:var(--bg);padding:clamp(44px,6vw,84px) max(5vw,18px);border-top:1px solid var(--line)}
+.band h2{max-width:26ch}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:thin}
+.strip figure{flex:0 0 min(80vw,620px);scroll-snap-align:start;margin:0}
+.strip.sheets figure{flex-basis:min(88vw,980px)}
 .strip-nav{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
-.strip-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:18px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px}
-.grid3 div{border-top:1px solid var(--line);padding-top:16px}
+.strip-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:transparent;cursor:pointer;font-size:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
+.grid3 div{border-top:2px solid var(--ink);padding-top:14px}
 .grid3 p{color:var(--mute);font-size:15.5px}
-
-/* dock */
-#dock{position:fixed;right:max(2vw,12px);top:50%;transform:translateY(-50%);z-index:45;width:268px;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .5s}
+#dock{position:fixed;right:max(2vw,12px);top:50%;transform:translateY(-50%);z-index:45;width:270px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 10px;font:14px var(--sans);opacity:0;pointer-events:none;transition:opacity .5s;box-shadow:0 10px 30px rgba(60,45,20,.12)}
 body.ready:not(.onhero) #dock{opacity:1;pointer-events:auto}
-#dock h3{font-family:"Instrument Sans",sans-serif;font-size:13px;color:var(--mute);font-weight:600;margin:4px 0 8px}
-.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px}
+#dock h3{font:600 12px var(--sans);letter-spacing:.12em;color:var(--mute);margin:4px 0 8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);border-radius:var(--r);overflow:hidden;margin-bottom:10px}
 .seg button{border:0;background:transparent;min-height:38px;padding:8px 12px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
 .tg{display:flex;align-items:center;gap:10px;min-height:32px;cursor:pointer}
-.tg input{appearance:none;width:30px;height:18px;border-radius:99px;background:rgba(231,238,233,.2);position:relative;flex:none;cursor:pointer;margin:0;transition:background .2s}
-.tg input::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--ink);transition:transform .2s}
-.tg input:checked{background:var(--lake)}
+.tg input{appearance:none;width:30px;height:18px;border-radius:99px;background:#cdbfa3;position:relative;flex:none;cursor:pointer;margin:0;transition:background .2s}
+.tg input::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s}
+.tg input:checked{background:var(--red)}
 .tg input:checked::after{transform:translateX(12px)}
 .tg i{width:9px;height:9px;border-radius:2px;flex:none}
 .water{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
-.water output{font-family:Newsreader,serif;font-size:24px;color:var(--lake);display:block;line-height:1.1}
+.water output{font:24px/1.1 var(--serif);display:block}
 .water small{color:var(--mute);font-size:13px}
-input[type=range]{width:100%;accent-color:var(--lake);height:28px;margin:6px 0 0}
+input[type=range]{width:100%;accent-color:var(--red);height:28px;margin:6px 0 0}
 .dock-btns{display:flex;gap:8px;margin-top:10px}
-.dock-btns button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:13.5px}
+.dock-btns button{flex:1;min-height:40px;border-radius:var(--r);border:1px solid var(--ink);background:transparent;cursor:pointer;font-size:13.5px}
 #dockToggle{display:none}
 #closeExplore{position:fixed;left:max(2vw,12px);top:max(2vw,12px);z-index:46;display:none}
 body.explore #closeExplore{display:inline-flex}
-#hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:46;font-size:13.5px;color:var(--mute);background:var(--card);padding:8px 14px;border-radius:99px;display:none;white-space:nowrap}
+#hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:46;font:13.5px var(--sans);color:var(--mute);background:var(--card);padding:8px 14px;border-radius:99px;display:none;white-space:nowrap}
 body.explore #hint{display:block}
-
-/* loader */
-#loader{position:fixed;left:max(5vw,18px);bottom:20px;z-index:50;font-size:13px;color:var(--mute);display:flex;gap:10px;align-items:center;transition:opacity .6s}
-#loader .bar{width:140px;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
-#loader .bar i{display:block;height:100%;width:0;background:var(--lake);transition:width .2s}
+#loader{position:fixed;left:max(5vw,18px);bottom:20px;z-index:50;font:13px var(--sans);color:var(--mute);display:flex;gap:10px;align-items:center;transition:opacity .6s}
+#loader .bar{width:140px;height:3px;background:var(--line);overflow:hidden}
+#loader .bar i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
 body.loaded #loader{opacity:0;pointer-events:none}
-
-/* AR modal */
-#ar{position:fixed;inset:0;z-index:60;background:rgba(6,12,10,.85);display:none;place-items:center;padding:16px}
+#ar{position:fixed;inset:0;z-index:60;background:rgba(42,38,32,.7);display:none;place-items:center;padding:16px}
 #ar.open{display:grid}
-#ar .box{width:min(720px,100%);background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px}
-#ar model-viewer{width:100%;height:min(60vh,480px);background:#13221d;border-radius:10px;--poster-color:transparent}
+#ar .box{width:min(720px,100%);background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+#ar model-viewer{width:100%;height:min(60vh,480px);background:var(--bg2);--poster-color:transparent}
 #ar .arbtn{position:absolute;bottom:14px;left:50%;transform:translateX(-50%)}
-
-footer{position:relative;z-index:2;background:var(--bg);padding:30px max(5vw,18px) 60px;color:var(--mute);font-size:13.5px;border-top:1px solid var(--line)}
-
+footer{position:relative;z-index:2;background:var(--bg);padding:24px max(5vw,18px) 60px;color:var(--mute);font:13.5px/1.5 var(--sans);border-top:1px solid var(--ink)}
+@media(min-width:901px){.band{padding-right:calc(300px + 2vw)}}
 @media(max-width:900px){
-  #dock{top:auto;bottom:0;right:0;left:0;transform:none;width:auto;border-radius:var(--r) var(--r) 0 0;max-height:62svh;overflow:auto;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  #dock{top:auto;bottom:0;right:0;left:0;transform:none;width:auto;max-height:62svh;overflow:auto;padding-bottom:max(12px,env(safe-area-inset-bottom))}
   #dock .body{display:none}
   #dock.open .body{display:block}
   #dockToggle{display:flex;width:100%;justify-content:space-between;align-items:center;border:0;background:transparent;min-height:40px;cursor:pointer;font-weight:600}
@@ -129,156 +112,174 @@ footer{position:relative;z-index:2;background:var(--bg);padding:30px max(5vw,18p
   .tall .card{top:auto;bottom:90px;position:sticky;margin-top:60vh}
   .card{padding:20px 18px 14px}
   .grid3{grid-template-columns:1fr}
+  .reva{font-size:11px}.reva .l{display:none}
   #hint{display:none!important}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cue i{animation:none}#twin,.pin{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#twin,.pin{transition:none}}
 </style>
 </head>
 <body class="onhero">
-<canvas id="twin" aria-label="3D digital twin of the wetland corridor"></canvas>
+<canvas id="twin" aria-label="3D flood twin of the wetland corridor"></canvas>
 <div id="labels"></div>
 <div id="loader"><span id="loadTxt">Loading the twin…</span><span class="bar"><i id="loadBar"></i></span></div>
 <button id="closeExplore" class="cta" type="button">← Back to the story</button>
 <div id="hint">Drag to orbit · scroll or pinch to zoom · right-drag to pan</div>
 
+<div class="reva"><div class="l">Final stretch · Yelahanka – Puttenahalli<br>Digital Practice Integration Studio · M.Arch Sem 3 · Dec 2026</div><div class="r"><b>REVA <small>UNIVERSITY</small></b>M.V. Varchas · Bengaluru</div></div>
 <header class="hero" data-step="hero">
-  <img src="media/drone_2.jpg" alt="Drone view over the Yelahanka–Puttenahalli marsh" fetchpriority="high">
+  <img src="media/drone_2.jpg" alt="Drone view over the Yelahanka–Puttenahalli marsh today" fetchpriority="high">
   <div>
-    <div class="kicker">Yelahanka–Puttenahalli wetland corridor · M.Arch Semester 3</div>
+    <div class="kicker">Puttenahalli Lake to Yelahanka Lake</div>
     <h1>Two lakes,<br>one wetland</h1>
-    <p>A road, a railway and a sanitary drain cut Puttenahalli Lake off from Yelahanka Lake. This project joins them again: the water, the people and the treatment of the water before it reaches either lake.</p>
-    <div class="cue"><i></i>Scroll to walk the corridor</div>
+    <p class="sub">one water body from lake to lake, five moves, set into the ground and the city it serves</p>
+    <div class="cue">Scroll to walk the corridor ↓</div>
   </div>
 </header>
 
-<section class="step" data-step="problem" id="problem">
+<section class="step" data-step="problem" id="question">
   <div class="card">
-    <span class="num">1 · The problem</span>
-    <h2>Three cuts across one marsh</h2>
-    <p>Between the lakes the marsh is choked with weed and silt. Doddaballapur Road, the railway embankment and an open sanitary drain each sever the corridor, and building keeps creeping onto the lake edge.</p>
+    <span class="num">01 · The question</span>
+    <h2>Can two lakes become one again?</h2>
+    <p>A road embankment, a railway embankment with one small culvert, and a sewer cut Puttenahalli Lake off from Yelahanka Lake. Between them the valley floor has silted up and choked with weed.</p>
     <div class="facts">
-      <div><b>6.86 ha</b><span>Puttenahalli Lake</span></div>
-      <div><b>34.87 ha</b><span>Yelahanka Lake (to the 1 km edge)</span></div>
-      <div><b>30.67 ha</b><span>proposal area between them</span></div>
-      <div><b>27,400</b><span>residents within 1 km</span></div>
+      <div><b>4.3 ha</b><span>open water in the site today</span></div>
+      <div><b>16.7 ha</b><span>weed-choked marsh today</span></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="drone">
-  <h2>The marsh today, from the air</h2>
-  <div class="strip" id="droneStrip">
-    <figure><img loading="lazy" src="media/drone_0.jpg" alt="Drone still of the marsh pool"><figcaption>The marsh pool, ringed by weed and scrub</figcaption></figure>
-    <figure><img loading="lazy" src="media/drone_1.jpg" alt="Drone still of the road and drain"><figcaption>Doddaballapur Road and the drain cut the corridor</figcaption></figure>
-    <figure><img loading="lazy" src="media/drone_3.jpg" alt="Drone still of Yelahanka Lake"><figcaption>Yelahanka Lake beyond the industrial edge</figcaption></figure>
-    <figure><img loading="lazy" src="media/drone_4.jpg" alt="Drone still of the railway by the lake"><figcaption>The railway runs along the lake</figcaption></figure>
-    <figure><img loading="lazy" src="media/drone_5.jpg" alt="Drone still of construction at the lake edge"><figcaption>Building creeping onto the lake edge</figcaption></figure>
+<section class="band" id="lessons">
+  <span class="num">02 · Lessons</span>
+  <h2>Two lakes that already work</h2>
+  <p class="sub">Titan Integrity Campus at the lake edge, and Puttenahalli Lake at the west end of our own corridor</p>
+  <div class="strip sheets" id="lessonStrip"><figure><a href="media/sheets/v2_04.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/v2_04.jpg" alt="Sheet: Case study 01: Titan Integrity Campus"></a><figcaption>Case study 01: Titan Integrity Campus <span class="tap">· open full size</span></figcaption></figure><figure><a href="media/sheets/v2_04B.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/v2_04B.jpg" alt="Sheet: Titan, close in: the campus and its lakes"></a><figcaption>Titan, close in: the campus and its lakes <span class="tap">· open full size</span></figcaption></figure><figure><a href="media/sheets/v2_05.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/v2_05.jpg" alt="Sheet: Case study 02: Puttenahalli Lake"></a><figcaption>Case study 02: Puttenahalli Lake <span class="tap">· open full size</span></figcaption></figure></div>
+  <div class="strip-nav"><button type="button" data-strip="lessonStrip" data-dir="-1" aria-label="Previous">←</button><button type="button" data-strip="lessonStrip" data-dir="1" aria-label="Next">→</button></div>
+</section>
+
+<section class="step" data-step="data" id="ground">
+  <div class="card">
+    <span class="num">03 · The ground</span>
+    <h2>The site, as it is</h2>
+    <p>The 1 km circle round the lake centre, read from satellite, from the drone survey and through five layers of the ground.</p>
   </div>
+</section>
+
+<section class="band" id="groundBand">
+  <div class="strip sheets" id="groundStrip"><figure><a href="media/sheets/08.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/08.jpg" alt="Sheet: The site, from above: satellite and drone survey"></a><figcaption>The site, from above: satellite and drone survey <span class="tap">· open full size</span></figcaption></figure><figure><a href="media/sheets/v2_09.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/v2_09.jpg" alt="Sheet: The site, as it is: five layers of the ground"></a><figcaption>The site, as it is: five layers of the ground <span class="tap">· open full size</span></figcaption></figure></div>
+  <div class="strip-nav"><button type="button" data-strip="groundStrip" data-dir="-1" aria-label="Previous">←</button><button type="button" data-strip="groundStrip" data-dir="1" aria-label="Next">→</button></div>
+  <h3 style="margin-top:30px">From the drone</h3>
+  <div class="strip" id="droneStrip"><figure><img loading="lazy" src="media/drone_0.jpg" alt="Drone still of the marsh pool"><figcaption>The marsh pool, ringed by weed and scrub</figcaption></figure><figure><img loading="lazy" src="media/drone_1.jpg" alt="Drone still of the road and drain"><figcaption>Doddaballapur Road and the drain cut the corridor</figcaption></figure><figure><img loading="lazy" src="media/drone_3.jpg" alt="Drone still of Yelahanka Lake"><figcaption>Yelahanka Lake beyond the industrial edge</figcaption></figure><figure><img loading="lazy" src="media/drone_4.jpg" alt="Drone still of the railway by the lake"><figcaption>The railway runs along the lake</figcaption></figure><figure><img loading="lazy" src="media/drone_5.jpg" alt="Drone still of construction at the lake edge"><figcaption>Building creeping onto the lake edge</figcaption></figure></div>
   <div class="strip-nav"><button type="button" data-strip="droneStrip" data-dir="-1" aria-label="Previous">←</button><button type="button" data-strip="droneStrip" data-dir="1" aria-label="Next">→</button></div>
-</section>
-
-<section class="step" data-step="data" id="data">
-  <div class="card">
-    <span class="num">2 · The site as data</span>
-    <h2>Read before drawn</h2>
-    <p>Nine parametric analyses inside the 1 km study circle: terrain and water, ecology, custodians, movement, constraints, land use and wind. Each one is a live tool, not a picture.</p>
-    <div class="facts">
-      <div><b>882 mm</b><span>mean annual rain; 1,945 mm in 2022</span></div>
-      <div><b>23.4 ha</b><span>under high-tension planning buffers</span></div>
-      <div><b>87 → 96%</b><span>residents within a 10-min walk of the wetland, with the new links</span></div>
-      <div><b>53%</b><span>of open ground strongly wind-exposed in the monsoon</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="sheets">
-  <h2>Nine analysis sheets</h2>
-  <div class="strip sheets" id="sheetStrip"></div>
-  <div class="strip-nav"><button type="button" data-strip="sheetStrip" data-dir="-1" aria-label="Previous">←</button><button type="button" data-strip="sheetStrip" data-dir="1" aria-label="Next">→</button></div>
 </section>
 
 <section class="step tall" data-step="twin" id="twin-step">
   <div class="card">
-    <span class="num">3 · The digital twin</span>
-    <h2>Raise the water, watch the ground answer</h2>
-    <p>The twin is the baked Grasshopper proposal on the surveyed terrain. Scroll and the water rises from the normal level towards the 100-year flood; drag the slider, or pick a return period.</p>
+    <span class="num">04 · The idea</span>
+    <h2>Open the embankments, keep the water</h2>
+    <p>The flood twin runs a 10-year storm through the valley (SCS-CN 82). With today’s small culvert the railway embankment dams the flood; with a wide rail bridge it leaves the valley. Scroll and the water rises.</p>
+    <div class="facts">
+      <div><b>902.7 m</b><span>10-year flood with the culvert, <b style="display:inline;font-size:inherit">39.4 ha</b> under water</span></div>
+      <div><b><em>899.1 m</em></b><span>with the rail bridge, <b style="display:inline;font-size:inherit">24.7 ha</b> under water</span></div>
+    </div>
     <div class="levels" id="levelChips"></div>
-    <figure><video src="media/flood_100yr.mp4" muted loop playsinline autoplay preload="none" poster="media/flood_study_compare.jpg"></video><figcaption>100-year flood simulation on the existing ground</figcaption></figure>
-    <p class="note">The flood-level test of the proposal is still to run, so the slider is illustrative: it shows where water at each level meets the graded ground.</p>
+    <p class="note">The 3D twin shows where each level meets the graded ground (heights 2.5×). Flooded areas come from the flood twin, not from this view.</p>
   </div>
 </section>
 
-<section class="step" data-step="strategy" id="strategy">
+<section class="band" id="ideaBand">
+  <div class="strip sheets" id="ideaStrip"><figure><a href="media/sheets/v2_11.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/v2_11.jpg" alt="Sheet: The problem: two embankments, one small culvert and a sewer"></a><figcaption>The problem: two embankments, one small culvert and a sewer <span class="tap">· open full size</span></figcaption></figure><figure><a href="media/sheets/v2_12B.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/v2_12B.jpg" alt="Sheet: From a contained flood to birds"></a><figcaption>From a contained flood to birds <span class="tap">· open full size</span></figcaption></figure><figure><video src="media/flood_100yr.mp4" muted loop playsinline autoplay preload="none" poster="media/flood_study_compare.jpg"></video><figcaption>Flood simulation on the existing ground</figcaption></figure></div>
+  <div class="strip-nav"><button type="button" data-strip="ideaStrip" data-dir="-1" aria-label="Previous">←</button><button type="button" data-strip="ideaStrip" data-dir="1" aria-label="Next">→</button></div>
+</section>
+
+<section class="step" data-step="strategy" id="design">
   <div class="card">
-    <span class="num">4 · The strategy</span>
-    <h2>Reconnect the water, the people, and clean it first</h2>
-    <p>The existing ground gives way to the graded proposal: one continuous water body, paths that never meet a road, and treatment at every inflow.</p>
-    <div class="row"><button class="cta ghost" type="button" data-compare>Compare existing ↔ proposed</button></div>
+    <span class="num">05 · Design</span>
+    <h2>Five moves</h2>
+    <p class="sub">desilt, lift the road, open the railway, plant the marsh, link the lakes</p>
+    <div class="facts">
+      <div><b>4.3 → <em>14.1</em> ha</b><span>open water in the site</span></div>
+      <div><b>16.7 → <em>0</em> ha</b><span>weed-choked marsh</span></div>
+    </div>
+    <div class="row"><button class="cta ghost" type="button" data-compare>Compare today ↔ proposed</button></div>
   </div>
 </section>
 
-<section class="band" id="moves">
-  <h2>Three moves</h2>
+<section class="band" id="designBand">
+  <div class="strip sheets" id="designStrip"><figure><a href="media/sheets/22.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/22.jpg" alt="Sheet: Final master plan"></a><figcaption>Final master plan <span class="tap">· open full size</span></figcaption></figure><figure><a href="media/sheets/v2_12.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/v2_12.jpg" alt="Sheet: The answer: five moves"></a><figcaption>The answer: five moves <span class="tap">· open full size</span></figcaption></figure><figure><a href="media/sheets/07.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/07.jpg" alt="Sheet: Move 1: desilt and join"></a><figcaption>Move 1: desilt and join <span class="tap">· open full size</span></figcaption></figure><figure><a href="media/sheets/37.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/37.jpg" alt="Sheet: Today // proposed"></a><figcaption>Today // proposed <span class="tap">· open full size</span></figcaption></figure><figure><a href="media/sheets/37B.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/37B.jpg" alt="Sheet: Today // proposed, railway side"></a><figcaption>Today // proposed, railway side <span class="tap">· open full size</span></figcaption></figure></div>
+  <div class="strip-nav"><button type="button" data-strip="designStrip" data-dir="-1" aria-label="Previous">←</button><button type="button" data-strip="designStrip" data-dir="1" aria-label="Next">→</button></div>
   <div class="grid3">
-    <div><h3>Water</h3><p>Desilt the marsh into one continuous body and lift the road and rail off the ground so it can flow beneath them.</p></div>
-    <div><h3>People</h3><p>A park-only path from lake to lake: under the road through helical underpasses, over the marsh on a raised deck, onto a walkway at Yelahanka.</p></div>
-    <div><h3>Treatment</h3><p>New STPs A–D and the upgraded Puttenahalli STP (E) clean the inflows; reed beds polish what the plants can.</p></div>
+    <div><h3>01 Desilt</h3><p>The marsh is cleared so the two lakes become one body of water.</p></div>
+    <div><h3>02 · 03 Lift and open</h3><p>Doddaballapur Road rises on a flyover; the railway culvert becomes a bridge.</p></div>
+    <div><h3>04 · 05 Plant and link</h3><p>Reed beds by water depth, and one park-only timber path lake to lake on the south edge.</p></div>
   </div>
-  <figure style="max-width:1100px"><video src="media/glow_3km.mp4" muted loop playsinline autoplay preload="none"></video><figcaption>Lake connectivity across 3 km: the corridor is the missing link</figcaption></figure>
 </section>
 
 <section class="step" data-step="i01" id="i01"><div class="card">
-  <span class="num">Intervention 01</span><h2>Desilting and one water body</h2>
-  <p>The silted marsh is dug out into a continuous water body from lake to lake. The spoil becomes graded landfill terraces, each with its own catchment basin to hold the first flush.</p>
+  <span class="num">Move 01</span><h2>Desilt &amp; join</h2>
+  <p>The silted valley floor is dug out into one water body from lake to lake.</p>
 </div></section>
 
 <section class="step" data-step="i02" id="i02"><div class="card">
-  <span class="num">Intervention 02</span><h2>West flyover on Doddaballapur Road</h2>
-  <p>The road rises on piers so the water body and the path pass beneath it. A mirrored-twist envelope wraps the opening and marks the crossing from below.</p>
+  <span class="num">06 · Elements · Move 02</span><h2>The west flyover</h2>
+  <p>Doddaballapur Road lifted on a twisted steel envelope, so water, the path and people pass beneath it.</p>
+  <div class="facts"><div><b>4,408 m²</b><span>flyover deck</span></div><div><b>18</b><span>piers</span></div></div>
 </div></section>
+<section class="band"><div class="strip sheets" id="flyStrip"><figure><a href="media/sheets/41.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/41.jpg" alt="Sheet: West parametric flyover"></a><figcaption>West parametric flyover <span class="tap">· open full size</span></figcaption></figure><figure><a href="media/sheets/v2_23.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/v2_23.jpg" alt="Sheet: The west flyover"></a><figcaption>The west flyover <span class="tap">· open full size</span></figcaption></figure><figure><img loading="lazy" src="media/renders/R_flyover.jpg" alt="The flyover over the water"><figcaption>The flyover over the water. <i>AI render (Codex) from a clay capture of the Rhino model.</i></figcaption></figure><figure><img loading="lazy" src="media/renders/R_flyover_side.jpg" alt="The flyover from the side"><figcaption>The flyover from the side. <i>AI render (Codex) from a clay capture of the Rhino model.</i></figcaption></figure><figure><img loading="lazy" src="media/renders/R_underpass_west.jpg" alt="Underpass below the flyover"><figcaption>Underpass below the flyover. <i>AI render (Codex) from a clay capture of the Rhino model.</i></figcaption></figure></div>
+  <div class="strip-nav"><button type="button" data-strip="flyStrip" data-dir="-1" aria-label="Previous">←</button><button type="button" data-strip="flyStrip" data-dir="1" aria-label="Next">→</button></div></section>
 
 <section class="step" data-step="i03" id="i03"><div class="card">
-  <span class="num">Intervention 03</span><h2>East railway bridge</h2>
-  <p>The embankment that dams the marsh is replaced by a bridge. Twin-track and curved envelopes follow both lines and open the corridor beneath the railway.</p>
+  <span class="num">Move 03</span><h2>The east rail bridges</h2>
+  <p>The single small culvert is replaced by a bridge: the flood leaves the valley instead of backing up behind the embankment.</p>
 </div></section>
+<section class="band"><div class="strip sheets" id="railStrip"><figure><a href="media/sheets/42.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/42.jpg" alt="Sheet: East parametric rail bridges"></a><figcaption>East parametric rail bridges <span class="tap">· open full size</span></figcaption></figure><figure><a href="media/sheets/v2_24.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/v2_24.jpg" alt="Sheet: The east rail bridge"></a><figcaption>The east rail bridge <span class="tap">· open full size</span></figcaption></figure><figure><img loading="lazy" src="media/renders/R_railbridge.jpg" alt="The rail bridge"><figcaption>The rail bridge. <i>AI render (Codex) from a clay capture of the Rhino model.</i></figcaption></figure><figure><img loading="lazy" src="media/renders/R_underpass_east.jpg" alt="Underpass below the rail bridges"><figcaption>Underpass below the rail bridges. <i>AI render (Codex) from a clay capture of the Rhino model.</i></figcaption></figure></div>
+  <div class="strip-nav"><button type="button" data-strip="railStrip" data-dir="-1" aria-label="Previous">←</button><button type="button" data-strip="railStrip" data-dir="1" aria-label="Next">→</button></div></section>
 
 <section class="step" data-step="i04" id="i04"><div class="card">
-  <span class="num">Intervention 04</span><h2>Parametric reed beds and watering holes</h2>
-  <p>Planting follows depth below the design water level, cell by cell: deep marsh, reed bed, wet margin, flood fringe. Watering holes are draped into the ground for birds and cattle.</p>
-  <div class="facts">
-    <div><b>6.32 ha</b><span>reed bed</span></div><div><b>6.57 ha</b><span>flood fringe</span></div>
-    <div><b>2.16 ha</b><span>mudflat</span></div><div><b>19.56 ha</b><span>planted on site</span></div>
-  </div>
+  <span class="num">Move 04</span><h2>Reed beds &amp; deep pools</h2>
+  <p>Reed beds planted by water depth, and deep pools that hold water through the dry season. The north edge of the central marsh stays for birds.</p>
 </div></section>
 
 <section class="step" data-step="i05" id="i05"><div class="card">
-  <span class="num">Intervention 05</span><h2>A park-only path, lake to lake</h2>
-  <p>The south marsh link, two helical underpasses and the elevated walkway at Yelahanka Lake make one continuous route that never crosses traffic.</p>
+  <span class="num">Move 05</span><h2>The marsh path</h2>
+  <p>One park-only timber path, lake to lake on the south edge, through the graded reed beds. No path on the north side of the marsh.</p>
+  <div class="facts"><div><b>7,275 m²</b><span>marsh path deck</span></div><div><b>0</b><span>street entrances</span></div></div>
 </div></section>
+<section class="band"><div class="strip sheets" id="marshStrip"><figure><a href="media/sheets/43.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/43.jpg" alt="Sheet: Planting & habitat"></a><figcaption>Planting & habitat <span class="tap">· open full size</span></figcaption></figure><figure><a href="media/sheets/v2_25.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/v2_25.jpg" alt="Sheet: The marsh path and reed beds"></a><figcaption>The marsh path and reed beds <span class="tap">· open full size</span></figcaption></figure><figure><a href="media/sheets/44.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/44.jpg" alt="Sheet: Southern park-only path & STPs"></a><figcaption>Southern park-only path & STPs <span class="tap">· open full size</span></figcaption></figure><figure><img loading="lazy" src="media/renders/R_marsh_path.jpg" alt="On the marsh path"><figcaption>On the marsh path. <i>AI render (Codex) from a clay capture of the Rhino model.</i></figcaption></figure></div>
+  <div class="strip-nav"><button type="button" data-strip="marshStrip" data-dir="-1" aria-label="Previous">←</button><button type="button" data-strip="marshStrip" data-dir="1" aria-label="Next">→</button></div></section>
+
+<section class="step" data-step="walk" id="walk"><div class="card">
+  <span class="num">Element</span><h2>The Yelahanka walkway</h2>
+  <p>A curving timber deck over Yelahanka Lake under a light steel canopy.</p>
+</div></section>
+<section class="band"><div class="strip sheets" id="walkStrip"><figure><a href="media/sheets/v2_26.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/v2_26.jpg" alt="Sheet: The Yelahanka walkway"></a><figcaption>The Yelahanka walkway <span class="tap">· open full size</span></figcaption></figure><figure><img loading="lazy" src="media/renders/R_walkway.jpg" alt="The Yelahanka walkway"><figcaption>The Yelahanka walkway. <i>AI render (Codex) from a clay capture of the Rhino model.</i></figcaption></figure></div>
+  <div class="strip-nav"><button type="button" data-strip="walkStrip" data-dir="-1" aria-label="Previous">←</button><button type="button" data-strip="walkStrip" data-dir="1" aria-label="Next">→</button></div></section>
 
 <section class="step" data-step="stp" id="stp"><div class="card">
-  <span class="num">Water treatment and the gateway</span><h2>STPs A–E, bus stand and watch tower</h2>
-  <p>Four new STPs and the upgraded Puttenahalli STP clean the water at each inflow. At Puttenahalli, a bus stand with a watch tower is the front door to the corridor.</p>
+  <span class="num">Element</span><h2>Tower, bus stand &amp; STPs</h2>
+  <p>The west gate: a viewing tower and bus stand at the front door of the park, and five small treatment plants, STPs A–E, that clean the drain’s sewage before it reaches the marsh.</p>
 </div></section>
+<section class="band"><div class="strip sheets" id="towerStrip"><figure><a href="media/sheets/v2_27.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/v2_27.jpg" alt="Sheet: Tower, bus stand and STPs A–E"></a><figcaption>Tower, bus stand and STPs A–E <span class="tap">· open full size</span></figcaption></figure><figure><img loading="lazy" src="media/renders/R_tower.jpg" alt="The viewing tower and bus stand"><figcaption>The viewing tower and bus stand. <i>AI render (Codex) from a clay capture of the Rhino model.</i></figcaption></figure></div>
+  <div class="strip-nav"><button type="button" data-strip="towerStrip" data-dir="-1" aria-label="Previous">←</button><button type="button" data-strip="towerStrip" data-dir="1" aria-label="Next">→</button></div></section>
 
-<section class="band" id="experience" data-step="all">
-  <span class="num">6 · The experience</span>
-  <h2>Walk it, flood it, put it on the table</h2>
-  <p>Every layer of the proposal is live in the twin. Explore it freely, or open it in augmented reality on your phone.</p>
-  <div class="row">
+<section class="band" id="process" data-step="all">
+  <span class="num">07 · Process</span>
+  <h2>One model, from survey to render</h2>
+  <div class="grid3">
+    <div><h3>Grasshopper</h3><p>Every proposed shape is baked from one Grasshopper definition (option 012) on the surveyed terrain, not redrawn.</p></div>
+    <div><h3>Flood twin</h3><p>The same ground runs the storms: SCS-CN 82 runoff, the culvert against the rail bridge, level and area for each return period.</p></div>
+    <div><h3>Clay to render</h3><p>Clay captures of the Rhino model are rendered by Codex, so every image keeps the model’s geometry.</p></div>
+  </div>
+  <div class="row" style="margin-top:26px">
     <button class="cta" type="button" data-explore>Explore the twin</button>
     <button class="cta ghost" type="button" data-ar>View in AR on your phone</button>
+    <a class="cta ghost" href="pano/panorama.html" target="_blank" rel="noopener" style="text-decoration:none">Stand on the site in 360°</a>
   </div>
-  <div class="strip" id="expStrip" style="margin-top:28px">
-    <figure><img loading="lazy" src="media/concept_boardwalk_1.jpg" alt="Concept image: boardwalk at dawn"><figcaption>Boardwalk at dawn (concept)</figcaption></figure>
-    <figure><img loading="lazy" src="media/concept_boardwalk_2.jpg" alt="Concept image: boardwalk through the reeds"><figcaption>Through the reeds (concept)</figcaption></figure>
-    <figure><video src="media/axo.mp4" muted loop playsinline autoplay preload="none"></video><figcaption>Exploded axonometric</figcaption></figure>
-    <figure><img loading="lazy" src="media/flood_paths_compare.jpg" alt="Flood-responsive paths compared"><figcaption>Flood-responsive paths</figcaption></figure>
-  </div>
-  <div class="strip-nav"><button type="button" data-strip="expStrip" data-dir="-1" aria-label="Previous">←</button><button type="button" data-strip="expStrip" data-dir="1" aria-label="Next">→</button></div>
+  <p class="note" style="margin-top:10px">Five 360° views from the Rhino model (baked proposal): marsh path, helical underpass, walkway canopy, viewing tower, rail bridge. Not photographs.</p>
+  <div style="margin-top:28px"><div class="strip" id="procStrip"><figure><video src="media/axo.mp4" muted loop playsinline autoplay preload="none"></video><figcaption>Exploded axonometric of the baked model</figcaption></figure><figure><video src="media/glow_3km.mp4" muted loop playsinline autoplay preload="none"></video><figcaption>Lake connectivity across 3 km: the corridor is the missing link</figcaption></figure><figure><img loading="lazy" src="media/renders/R_aerial_overall.jpg" alt="The corridor from the air"><figcaption>The corridor from the air. <i>AI render (Codex) from a clay capture of the Rhino model.</i></figcaption></figure><figure><img loading="lazy" src="media/renders/R_aerial_west.jpg" alt="The west end from the air"><figcaption>The west end from the air. <i>AI render (Codex) from a clay capture of the Rhino model.</i></figcaption></figure></div>
+  <div class="strip-nav"><button type="button" data-strip="procStrip" data-dir="-1" aria-label="Previous">←</button><button type="button" data-strip="procStrip" data-dir="1" aria-label="Next">→</button></div></div>
 </section>
 
-<footer>Yelahanka–Puttenahalli wetland corridor · M.Arch Semester 3 final jury, 7 December 2026. Model: baked Grasshopper proposal (option 012), Rhino → glTF, decimated for the web. AR model at 1:1000 with 3× vertical exaggeration.</footer>
+<footer>Yelahanka – Puttenahalli wetland corridor · M.V. Varchas · M.Arch Semester 3, REVA University · final jury, 8 December 2026. Model: baked Grasshopper proposal (option 012), Rhino → glTF, decimated for the web. AR model at 1:1000, heights 3×.</footer>
 
 <aside id="dock" aria-label="Twin controls">
   <button id="dockToggle" type="button" aria-expanded="false">Layers and water <span>▴</span></button>
@@ -306,6 +307,6 @@ footer{position:relative;z-index:2;background:var(--bg);padding:30px max(5vw,18p
 </div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module" src="app.js?v=7"></script>
+<script type="module" src="app.js?v=8"></script>
 </body>
 </html>

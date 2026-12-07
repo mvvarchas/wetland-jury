@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yelahanka–Puttenahalli corridor: 360° views</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; background: #0E1116; font-family: "Segoe UI", system-ui, sans-serif; }
+  #pano { position: absolute; inset: 0; }
+  #bar { position: absolute; left: 48px; top: 8px; z-index: 10; display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100% - 60px); }
+  #bar button { border: 0; padding: 8px 12px; border-radius: 4px; background: rgba(14,17,22,.75); color: #fff; cursor: pointer; font: inherit; font-size: 14px; }
+  #bar button[aria-pressed="true"] { background: #4FC3C8; color: #0E1116; }
+  #cap { position: absolute; left: 12px; bottom: 12px; z-index: 10; padding: 6px 10px; background: rgba(14,17,22,.7); color: #fff; font-size: 13px; border-left: 3px solid #4FC3C8; }
+</style>
+</head>
+<body>
+<div id="bar" role="toolbar" aria-label="Viewpoints"></div>
+<div id="pano"></div>
+<div id="cap">Rhino model view (baked proposal), not a photograph</div>
+<script>
+const SCENES = {
+  p1_marsh_path:        "Marsh path, mid-site",
+  p2_helical_underpass: "West helical underpass",
+  p3_walkway_canopy:    "Yelahanka walkway, under the canopy",
+  p4_viewing_tower:     "Top of the viewing tower",
+  p5_rail_bridge:       "On the rail bridge"
+};
+const scenes = {};
+for (const [id, title] of Object.entries(SCENES)) {
+  scenes[id] = { title, type: "equirectangular", panorama: id + "_360.jpg", hfov: 100, autoRotate: -2 };
+}
+const first = Object.keys(SCENES)[0];
+const viewer = pannellum.viewer("pano", { default: { firstScene: first, autoLoad: true, sceneFadeDuration: 600 }, scenes });
+const bar = document.getElementById("bar");
+for (const [id, title] of Object.entries(SCENES)) {
+  const b = document.createElement("button");
+  b.textContent = title; b.dataset.id = id; b.setAttribute("aria-pressed", id === first);
+  b.onclick = () => viewer.loadScene(id);
+  bar.appendChild(b);
+}
+viewer.on("scenechange", id => bar.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === id)));
+</script>
+</body>
+</html>

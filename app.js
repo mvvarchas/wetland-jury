@@ -9,8 +9,8 @@ const Z0 = 888; // model y=0 is Rhino z 888 m
 const EXAG = 2.5; // vertical exaggeration of the whole twin (stated in the dock)
 
 // ---------- content data ----------
-const LEVELS = [["Normal", 896.9], ["2-yr", 898.1], ["5-yr", 899.85], ["10-yr", 900.91], ["25-yr", 902.2], ["100-yr", 904.06]];
-const SHEETS = ["S01_Position", "S02_Terrain_Water", "S03_Ecology", "S04_Custodians", "S05_Movement", "S06_Constraints", "S07_Synthesis", "S08_Lessons_Puttenahalli", "S09_Land_use"];
+// flood twin (SCS-CN 82): 10-yr storm with today's culvert vs the rail bridge
+const LEVELS = [["Normal", 896.9], ["10-yr, rail bridge", 899.1], ["10-yr, culvert today", 902.7]];
 // toggle id -> [label, groups, swatch]
 const LAYERS = {
   water_body: ["Water body", ["water_body"], "#5c96b2"],
@@ -37,13 +37,13 @@ const STEPS = {
   i02:      { terrain: "proposed", on: BUILT("flyover"), focus: ["flyover"], view: [235, 24, 2.4], pin: "02 West flyover" },
   i03:      { terrain: "proposed", on: BUILT("rail_bridge"), focus: ["rail_bridge"], view: [150, 24, 2.2], pin: "03 Rail bridge" },
   i04:      { terrain: "proposed", on: BUILT("reeds"), focus: ["reeds"], view: [190, 48, 1.15], pin: "04 Reed beds" },
-  i05:      { terrain: "proposed", on: BUILT("walkway"), focus: ["marsh_path", "underpass", "walkway"], view: [205, 36, 1.0], pin: "05 Park-only path" },
+  i05:      { terrain: "proposed", on: BUILT("marsh_path"), focus: ["marsh_path"], view: [205, 36, 1.0], pin: "05 Park-only marsh path" },
+  walk:     { terrain: "proposed", on: BUILT("walkway"), focus: ["walkway"], view: [150, 30, 1.6], pin: "Yelahanka walkway" },
   stp:      { terrain: "proposed", on: ALL, focus: ["bus_stand"], view: [240, 20, 7], pin: "Bus stand + watch tower" },
   all:      { terrain: "proposed", on: ALL, focus: null, view: [205, 34, 0.85] },
 };
 
 // ---------- static UI ----------
-$("#sheetStrip").innerHTML = SHEETS.map((s) => `<figure><img loading="lazy" src="media/sheet_${s}.jpg" alt="Analysis sheet ${s.replace(/_/g, " ")}"><figcaption>${s.replace(/_/g, " ")}</figcaption></figure>`).join("");
 $("#levelChips").innerHTML = LEVELS.map(([n, v]) => `<button class="chip" type="button" data-level="${v}" aria-pressed="false">${n} · ${v.toFixed(2)}</button>`).join("");
 $("#toggles").innerHTML = ALL.map((k) => `<label class="tg"><input type="checkbox" data-layer="${k}"><i style="background:${LAYERS[k][2]}"></i>${LAYERS[k][0]}</label>`).join("");
 $$("[data-strip]").forEach((b) => b.addEventListener("click", () => {
@@ -62,7 +62,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.95;
 const scene = new THREE.Scene();
-const BG = new THREE.Color("#0d1714");
+const BG = new THREE.Color("#efe8d8"); // sheet paper
 scene.background = BG;
 scene.fog = new THREE.Fog(BG, 2600, 7000);
 const camera = new THREE.PerspectiveCamera(38, 1, 2, 8000);
@@ -256,7 +256,7 @@ addEventListener("scroll", () => {
   if (state.step !== "twin" || levelAnim || state.manual) return;
   const r = twinStep.getBoundingClientRect();
   const p = THREE.MathUtils.clamp((innerHeight * 0.5 - r.top) / (r.height - innerHeight * 0.5), 0, 1);
-  setLevel(+(896.9 + p * (904.06 - 896.9)).toFixed(2));
+  setLevel(+(896.9 + p * (902.7 - 896.9)).toFixed(2));
 }, { passive: true });
 
 // ---------- explore ----------
