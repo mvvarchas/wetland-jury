@@ -52,6 +52,8 @@ figure{margin:14px 0 4px}
 figure img,figure video{width:100%;display:block;background:var(--bg2);border:1px solid var(--line)}
 figcaption{font:13px/1.45 var(--sans);color:var(--mute);margin-top:6px}
 .tap{color:var(--red)}
+.film-tall{display:none}
+@media(max-width:700px){.film-wide{display:none}.film-tall{display:block}}
 .levels{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 .chip{border:1px solid var(--line);background:transparent;border-radius:99px;padding:8px 13px;font:14px var(--sans);cursor:pointer;min-height:40px}
 .chip:hover,.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -136,6 +138,14 @@ footer{position:relative;z-index:2;background:var(--bg);padding:24px max(5vw,18p
   </div>
 </header>
 
+<section class="band" id="film">
+  <span class="num">The film</span>
+  <h2>The corridor in two and a half minutes</h2>
+  <figure class="film-wide" style="max-width:1400px"><video src="media/film_16x9.mp4" controls playsinline preload="metadata"></video></figure>
+  <figure class="film-tall" style="max-width:420px"><video src="media/film_9x16.mp4" controls playsinline preload="metadata"></video></figure>
+  <p class="note">Sound on. The jury sheet set (57 sheets, PDF, 24 MB): <a href="media/jury_set.pdf" target="_blank" rel="noopener">open or download</a>.</p>
+</section>
+
 <section class="step" data-step="problem" id="question">
   <div class="card">
     <span class="num">01 · The question</span>
@@ -152,7 +162,7 @@ footer{position:relative;z-index:2;background:var(--bg);padding:24px max(5vw,18p
   <span class="num">02 · Lessons</span>
   <h2>Two lakes that already work</h2>
   <p class="sub">Titan Integrity Campus at the lake edge, and Puttenahalli Lake at the west end of our own corridor</p>
-  <div class="strip sheets" id="lessonStrip"><figure><a href="media/sheets/v2_04.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/v2_04.jpg" alt="Sheet: Case study 01: Titan Integrity Campus"></a><figcaption>Case study 01: Titan Integrity Campus <span class="tap">· open full size</span></figcaption></figure><figure><a href="media/sheets/v2_04B.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/v2_04B.jpg" alt="Sheet: Titan, close in: the campus and its lakes"></a><figcaption>Titan, close in: the campus and its lakes <span class="tap">· open full size</span></figcaption></figure><figure><a href="media/sheets/v2_05.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/v2_05.jpg" alt="Sheet: Case study 02: Puttenahalli Lake"></a><figcaption>Case study 02: Puttenahalli Lake <span class="tap">· open full size</span></figcaption></figure></div>
+  <div class="strip sheets" id="lessonStrip"><figure><a href="media/sheets/v2_04.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/v2_04.jpg" alt="Sheet: Case study 01: Titan Integrity Campus"></a><figcaption>Case study 01: Titan Integrity Campus <span class="tap">· open full size</span></figcaption></figure><figure><a href="media/sheets/v2_04B.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/v2_04B.jpg" alt="Sheet: Titan, close in: the campus and its lakes"></a><figcaption>Titan, close in: the campus and its lakes <span class="tap">· open full size</span></figcaption></figure><figure><a href="media/sheets/v2_05.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/v2_05.jpg" alt="Sheet: Case study 02: Puttenahalli Lake"></a><figcaption>Case study 02: Puttenahalli Lake <span class="tap">· open full size</span></figcaption></figure><figure><a href="media/sheets/LS03.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/LS03.jpg" alt="Sheet: Precedent: Puttenahalli Lake, Yelahanka"></a><figcaption>Precedent: Puttenahalli Lake, Yelahanka <span class="tap">· open full size</span></figcaption></figure></div>
   <div class="strip-nav"><button type="button" data-strip="lessonStrip" data-dir="-1" aria-label="Previous">←</button><button type="button" data-strip="lessonStrip" data-dir="1" aria-label="Next">→</button></div>
 </section>
 
@@ -219,6 +229,13 @@ footer{position:relative;z-index:2;background:var(--bg);padding:24px max(5vw,18p
   </div>
 </section>
 
+<section class="band" id="sections">
+  <span class="num">Water and sections</span>
+  <h2>Cut through the valley</h2>
+  <div class="strip sheets" id="secStrip"><figure><a href="media/sheets/v2_SEC.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/v2_SEC.jpg" alt="Sheet: Long and cross sections"></a><figcaption>Long and cross sections <span class="tap">· open full size</span></figcaption></figure><figure><a href="media/sheets/17A.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/17A.jpg" alt="Sheet: Long section, Puttenahalli Lake to Yelahanka Lake"></a><figcaption>Long section, Puttenahalli Lake to Yelahanka Lake <span class="tap">· open full size</span></figcaption></figure><figure><a href="media/sheets/17B.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/17B.jpg" alt="Sheet: Section through the water: boardwalk, reed bed, open water, drain"></a><figcaption>Section through the water: boardwalk, reed bed, open water, drain <span class="tap">· open full size</span></figcaption></figure><figure><a href="media/sheets/17C.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/17C.jpg" alt="Sheet: West flyover sections"></a><figcaption>West flyover sections <span class="tap">· open full size</span></figcaption></figure><figure><a href="media/sheets/17D.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/17D.jpg" alt="Sheet: East rail bridge sections"></a><figcaption>East rail bridge sections <span class="tap">· open full size</span></figcaption></figure><figure><a href="media/sheets/v2_ASEC.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/v2_ASEC.jpg" alt="Sheet: Architectural sections: the four structures"></a><figcaption>Architectural sections: the four structures <span class="tap">· open full size</span></figcaption></figure></div>
+  <div class="strip-nav"><button type="button" data-strip="secStrip" data-dir="-1" aria-label="Previous">←</button><button type="button" data-strip="secStrip" data-dir="1" aria-label="Next">→</button></div>
+</section>
+
 <section class="step" data-step="i01" id="i01"><div class="card">
   <span class="num">Move 01</span><h2>Desilt &amp; join</h2>
   <p>The silted valley floor is dug out into one water body from lake to lake.</p>
@@ -281,6 +298,7 @@ footer{position:relative;z-index:2;background:var(--bg);padding:24px max(5vw,18p
     <a class="cta ghost" href="pano/panorama.html" target="_blank" rel="noopener" style="text-decoration:none">Stand on the site in 360°</a>
   </div>
   <p class="note" style="margin-top:10px">Five 360° views from the Rhino model (baked proposal): marsh path, helical underpass, walkway canopy, viewing tower, rail bridge. Not photographs.</p>
+  <div style="margin-top:28px"><div class="strip sheets" id="wflStrip"><figure><a href="media/sheets/WFL.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/sheets/WFL.jpg" alt="Sheet: Computational workflow: from open data to a measured, parametric proposal"></a><figcaption>Computational workflow: from open data to a measured, parametric proposal <span class="tap">· open full size</span></figcaption></figure></div></div>
   <div style="margin-top:28px"><div class="strip" id="procStrip"><figure><video src="media/axo.mp4" muted loop playsinline autoplay preload="none"></video><figcaption>Exploded axonometric of the baked model</figcaption></figure><figure><video src="media/glow_3km.mp4" muted loop playsinline autoplay preload="none"></video><figcaption>Lake connectivity across 3 km: the corridor is the missing link</figcaption></figure><figure><img loading="lazy" src="media/renders/R_aerial_overall.jpg" alt="The corridor from the air"><figcaption>The corridor from the air. <i>AI render (Codex) from a clay capture of the Rhino model.</i></figcaption></figure><figure><img loading="lazy" src="media/renders/R_aerial_west.jpg" alt="The west end from the air"><figcaption>The west end from the air. <i>AI render (Codex) from a clay capture of the Rhino model.</i></figcaption></figure></div>
   <div class="strip-nav"><button type="button" data-strip="procStrip" data-dir="-1" aria-label="Previous">←</button><button type="button" data-strip="procStrip" data-dir="1" aria-label="Next">→</button></div></div>
 </section>
